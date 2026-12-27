@@ -1,0 +1,314 @@
+
+/* 1. CSS VARIABLES */
+
+:root {
+    --bg: #F5F6F0;
+    --primary: #176B73;
+    --secondary: #E3EFEB;
+    --accent: #E9B85D;
+    --text: #263B3D;
+    --muted: #788989;
+    --card: #FFFFFF;
+    --border: #E3E9E4;
+
+    --shadow: 0 5px 20px rgba(37, 73, 67, 0.06);
+}
+
+/* 2. GLOBAL STYLES */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1100px;
+    width: 90%;
+    margin: 35px auto;
+}
+
+/* 3. HEADER */
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.logo h1 {
+    color: var(--primary);
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* 4. SEARCH */
+
+.search {
+    width: 390px;
+    max-width: 100%;
+}
+
+.search label {
+    display: block;
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 6px;
+}
+
+.search-box {
+    display: flex;
+    gap: 10px;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 15px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 15px;
+    outline: none;
+}
+
+.search-box input:focus {
+    border-color: var(--primary);
+}
+
+.search-box button {
+    padding: 12px 23px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.search-box button:hover {
+    background: #10545A;
+}
+
+/* 5. CURRENT WEATHER */
+
+.current-weather {
+    background: linear-gradient(
+        120deg,
+        #aabeb6,
+        #eee9bb
+    );
+    border: 1px solid #DDE9E0;
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 32px;
+    box-shadow: var(--shadow);
+}
+
+.current-weather h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.weather-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.weather-content h3 {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.weather-content p {
+    color: var(--muted);
+}
+
+.temperature {
+    font-size: 65px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--primary) !important;
+}
+
+.weather-icon {
+    font-size: 90px;
+    padding-right: 15px;
+}
+
+/* 6. WEATHER DETAILS */
+
+.weather-details {
+    display: flex;
+    gap: 50px;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid #CBDCD2;
+}
+
+.weather-details div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.weather-details span {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.weather-details strong {
+    font-size: 17px;
+}
+
+/* 7. FORECAST */
+
+.forecast-section {
+    margin-bottom: 30px;
+}
+
+.forecast-section h2 {
+    font-size: 22px;
+    margin-bottom: 18px;
+}
+
+.forecast-container {
+    display: flex;
+    gap: 13px;
+    overflow-x: auto;
+    padding: 5px 2px 15px;
+}
+
+.forecast-card {
+    flex: 1 0 125px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 20px 12px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: transform 0.25s ease;
+}
+
+.forecast-card:hover {
+    transform: translateY(-5px);
+}
+
+.forecast-card h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.forecast-icon {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.forecast-card .Maximum-temp {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.forecast-card .Minimum-temp {
+    font-size: 15px;
+    color: var(--muted);
+}
+
+.forecast-card p:last-child {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+/* 8. FOOTER */
+
+footer {
+    text-align: center;
+    padding: 18px;
+    margin-top: 30px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* 9. RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .container {
+        width: 94%;
+        margin: 25px auto;
+    }
+
+    .logo h1 {
+        font-size: 28px;
+    }
+
+    .temperature {
+        font-size: 52px;
+    }
+
+    .weather-icon {
+        font-size: 70px;
+    }
+
+    .forecast-card {
+        flex: 0 0 120px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .top-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+    }
+
+    .search {
+        width: 100%;
+    }
+
+    .current-weather {
+        padding: 22px;
+    }
+
+    .weather-content h3 {
+        font-size: 20px;
+    }
+
+    .temperature {
+        font-size: 44px;
+    }
+
+    .weather-icon {
+        font-size: 55px;
+        padding: 0;
+    }
+
+    .weather-details {
+        gap: 25px;
+    }
+
+    .forecast-card {
+        flex: 0 0 115px;
+    }
+}
